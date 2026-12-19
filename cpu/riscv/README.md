@@ -10,4 +10,4 @@ For Linux, use a compatible OpenSBI `fw_payload.elf` or legacy BBL ELF and a mat
 
 WPU uses a dedicated worker, bounded cycle slices and actual emulator CPU register snapshots. The bridge exposes run/pause/step/reset/power off, input and UART output. The serial terminal is a basic log, not a full VT100 emulator.
 
-**Scope:** x86 binaries cannot run on RISC-V. RV64 and advanced RISC-V privileges/extensions come from upstream; they are not implemented in WPU's original JS RV32 core.
+**Scope:** x86 binaries cannot run on RISC-V. Advanced privileged RISC-V features in this full-system backend come from upstream. WPU now also has an independent native JavaScript [RV64IM workbench](../rv64/) for flat integer firmware, not a full-system emulator.

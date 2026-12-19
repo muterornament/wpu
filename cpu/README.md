@@ -1,4 +1,4 @@
-# WPU CPU Workbench v0.3
+# WPU CPU Workbench v0.4
 
 WPU is a multi-architecture browser-hosted virtual computer. All emulation runs on the browser device; the local server serves static files only.
 
@@ -13,7 +13,6 @@ WPU is a multi-architecture browser-hosted virtual computer. All emulation runs 
 | [amd/](amd/) | Same IA-32 v86 WASM engine | Compatible 32-bit x86 PC OS images after PC setup |
 | [arm/](arm/) | arm-js ARMv7-A JavaScript | Upstream Linux 3.10.29 (tested to shell and command with locally installed assets) |
 | [nvidia/](nvidia/) | ARMv7 compatibility profile | Generic ARMv7 guest only; not NVIDIA silicon, ARM64 or CUDA/GPU |
-
 | [openrisc/](openrisc/) | jor1k JavaScript full-system | **Linux 5.8 / BusyBox** (tested to real shell and command) |
 | [mips/](mips/) | WPU MIPS32 little-endian integer subset | Native monitor, compatible flat raw/static ELF32 binaries |
 | [arm64/](arm64/) | WPU AArch64 integer subset | Native monitor, compatible flat raw/static ELF64 binaries |
@@ -21,8 +20,18 @@ WPU is a multi-architecture browser-hosted virtual computer. All emulation runs 
 | [m68k/](m68k/) | WPU Motorola 68000 integer subset | Native monitor, compatible flat raw/static ELF32 binaries |
 | [mos6502/](mos6502/) | WPU MOS 6502 subset | Native monitor and compatible raw firmware |
 | [z80/](z80/) | Z80.js MIT interpreter | Native monitor, raw binary, limited hosted CP/M console COM |
+| [intel4004/](intel4004/) | WPU native JS: Intel 4004 | Compatible raw firmware |
+| [pdp11/](pdp11/) | WPU native JS: DEC PDP-11 | Compatible raw firmware |
+| [intel8080/](intel8080/) | WPU native JS: Intel 8080 | Compatible raw firmware |
+| [intel8051/](intel8051/) | WPU native JS: Intel 8051 / MCS-51 | Compatible raw firmware |
+| [avr/](avr/) | WPU native JS: Atmel AVR 8-bit | Compatible raw firmware |
+| [sparc/](sparc/) | WPU native JS: SPARC V8 | Compatible raw firmware / static ELF |
+| [sh2/](sh2/) | WPU native JS: Hitachi SuperH SH-2 | Compatible raw firmware / static ELF |
+| [rv64/](rv64/) | WPU native JS: RISC-V RV64IM | Compatible raw firmware / static ELF |
+| [x86-64/](x86-64/) | WPU native JS: AMD64 / Intel 64 | Compatible raw firmware / static ELF |
+| [loongarch64/](loongarch64/) | WPU native JS: LoongArch LA64 | Compatible raw firmware / static ELF |
 
-The six new native workbenches execute actual guest instructions locally and expose a serial console, register debugger and memory inspector. They target the WPU flat-memory board, **not** a complete historical computer or production SoC. See [native board ABI and limitations](native/README.md). Only the full-system backends can run their supported unmodified operating-system images.
+The native workbenches execute actual guest instructions locally and expose a serial console, register debugger and memory inspector. They use defined WPU memory and I/O boards, **not** a complete historical computer or production SoC. See [native board ABI and limitations](native/README.md). Only the full-system backends can run their supported unmodified operating-system images.
 
 ### Quick start
 
@@ -44,7 +53,7 @@ npm run setup:openrisc
 
 The Intel/AMD PC profiles share a generic x86-32 engine rather than simulating different vendor microarchitectures. The ARM backend models an ARMv7 VExpress machine and is not a specific NVIDIA or Raspberry Pi board.
 
-Tests: `npm test` covers the native RV32 core, x86 subset, real xv6 shell boot, guest executable loading, worker and server. After downloading ARM assets, `npm run test:arm` runs an independent ARM Linux shell smoke test. The optional v86 integration still requires a browser and disk image to verify OS compatibility. OpenRISC has a separate real-boot test: `npm run test:openrisc`. AArch64 now has a native instruction subset, not a full ARM64 Linux machine. No x86-64, NVIDIA GPU or CUDA emulator is implemented.
+Tests: `npm test` covers the ten new cores, their instruction semantics, real GCC-compiled x86-64 C ELF execution, the native RV32 core, x86 subset, real xv6 shell boot, guest executable loading, worker and server. After downloading ARM assets, `npm run test:arm` runs an independent ARM Linux shell smoke test. The optional v86 integration still requires a browser and disk image to verify OS compatibility. OpenRISC has a separate real-boot test: `npm run test:openrisc`. AArch64 now has a native instruction subset, not a full ARM64 Linux machine. The new native x86-64, RV64IM and LA64 models execute real integer instructions but do not boot stock 64-bit operating systems. No NVIDIA GPU or CUDA emulator is implemented.
 
 ---
 

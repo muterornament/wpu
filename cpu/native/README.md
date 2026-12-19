@@ -10,15 +10,25 @@ Each architecture has an independent CPU implementation or attributed interprete
 | Motorola 68000 | 0x1000 | 2 MiB | raw, big-endian ELF32 (EM_68K) | MOVE/MOVEA/MOVEQ, Bcc, common EA modes, calls, compare, quick arithmetic |
 | MOS 6502 | 0x8000 | 64 KiB | raw | common NMOS integer, stack, branches, zero-page and indexed operations; decimal ADC/SBC fault |
 | Zilog Z80 | 0x0000 | 64 KiB | raw, hosted COM | Upstream Z80.js interpreter with WPU I/O and limited hosted BDOS |
+| Intel 4004 | 0x0000 | 4 KiB ROM + logical nibble RAM | raw | 4-bit ALU, banked RAM, stack and ROM/RAM I/O |
+| DEC PDP-11 | 0x1000 | 64 KiB | raw | 8 addressing modes, condition codes, stack, branches |
+| Intel 8080 | 0x0000 | 64 KiB | raw | 8080 decoder, flags, stack and port I/O |
+| Intel 8051 | 0x0000 | 64 KiB code + IRAM/SFR/XRAM | raw | Harvard memory, bit instructions and banked registers |
+| Atmel AVR | 0x0000 | 64 KiB flash + 64 KiB data | raw | 32 registers, SREG, Z/X/Y, LPM, branch and I/O |
+| SPARC V8 | 0x1000 | 2 MiB | raw, ELF32 big-endian | register windows, ICC and delayed branches |
+| SuperH SH-2 | 0x1000 | 2 MiB | raw, ELF32 big-endian | 16-bit encodings, T bit, PR and branch delay slots |
+| RISC-V RV64IM | 0x1000 | 2 MiB | raw, ELF64 little-endian | 64-bit integer and M, W results sign extended |
+| AMD64 / Intel 64 | 0x1000 | 2 MiB | raw, ELF64 little-endian | REX/ModR/M/SIB, 64-bit integer, FLAGS |
+| LoongArch LA64 | 0x1000 | 2 MiB | raw, ELF64 little-endian | LA64 integer operations and fixed 32-bit instruction encodings |
 
 A raw file is loaded into RAM and executed from the selected address. Static ELF PT_LOAD segments must fit flat physical RAM with no relocations or dynamic interpreter, and entry must point to an executable segment. ELF loading is not a Linux process loader. For all native subsets, unsupported instructions fault; absence of MMU, interrupts or complete platform peripherals means these should not be used to boot conventional Linux, Windows, Mac OS or other stock OS images. Instruction counts do not represent time or hardware cycles.
 
 ## WPU board ABI
 
-32-bit and 64-bit flat boards: byte UART register base 0x00fff000. On MOS 6502 the base is 0xff00. Base + 0 is polling receive-ready (1 or 0); base + 1 consumes a byte on read and emits a byte on write; base + 2 halts on write. For Z80, I/O ports 0 = data, 1 = receive-ready, 2 = halt. No production machine is implied.
+32-bit and 64-bit flat boards: byte UART register base 0x00fff000. On MOS 6502 and PDP-11 the base is 0xff00. Base + 0 is polling receive-ready (1 or 0); base + 1 consumes a byte on read and emits a byte on write; base + 2 halts on write. For Z80, Intel 8080, and AVR, I/O ports 0 = data, 1 = receive-ready, 2 = halt. 8051 uses SBUF/SCON and a P1 halt bit; 4004 uses a nibble-packing ROM port bridge. See each architecture README for its exact ABI. The Harvard processors offer a separate address-space selector in the memory inspector. No production machine is implied.
 
 Z80 COM mode loads at 0x0100, provides a return-to-zero stack and intercepts CALL 5 for BDOS functions 0, 1, 2, 6, 9, 11 and 12. This is a hosted console ABI, not CP/M itself; disk calls and other services deliberately fault. Use independently obtained compatible programs.
 
 ## Example
 
-Choose a processor from the main page. Its built-in monitor prints a banner and waits for keyboard input; characters echo; q halts. Pause and Step operate on instruction boundaries. Reset reloads the original image. The memory inspector reads underlying RAM without consuming UART data. To run custom firmware, assemble for the corresponding ISA and link for the origin in the table, then implement serial output using the board ABI.
+Choose a processor from the main page. Most built-in monitors print a banner and wait for keyboard input; characters echo and q halts. The 4004 runs a finite ROM demonstration and stops. Pause and Step operate on instruction boundaries. Reset reloads the original image. The memory inspector reads underlying RAM without consuming UART data. To run custom firmware, assemble for the corresponding ISA and link for the origin in the table, then implement serial output using the board ABI.
