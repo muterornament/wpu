@@ -19,3 +19,7 @@ The full UNIBUS, traps/interrupt controllers, MMU, EIS floating point, and model
 ## Reference
 
 [Architecture / instruction-set documentation](https://bitsavers.trailing-edge.com/pdf/dec/pdp11/handbooks/EB-19402-20_PDP-11_Processor_Handbook_1981.pdf)
+
+## Full-system operating systems
+
+The separate [PDP-11/45 and PDP-11/70 full-system workbench](../pdp11-system/) boots genuine UNIX V5 and 2.9BSD via an attributed full-system JavaScript engine. It has been tested to the real guest shell and file operations. This small native instruction core remains an independent development/debugging board.

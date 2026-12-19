@@ -1,0 +1,13 @@
+[
+  {
+    "name": "rk0.dsk",
+    "bytes": 2494464,
+    "sha256": "24e009e48bba89eb4aecd01ccf48892d89f81dc7ca176f1ae2d322c271518bcc",
+    "preparedSha256": "a3df204f90adf74fb1c44e533d8e323da3d10bda5c581b47906aa1f72cd3a5b9"
+  },
+  {
+    "name": "rl0.dsk",
+    "bytes": 10854400,
+    "sha256": "b701200991fd9df24b920434b8968aac08abcc69d08c084ca525f924958f7e6e"
+  }
+]

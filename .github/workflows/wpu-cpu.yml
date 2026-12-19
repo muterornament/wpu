@@ -1,0 +1,38 @@
+name: WPU CPU tests
+
+on:
+  push:
+    paths: ['cpu/**', '.github/workflows/wpu-cpu.yml']
+  pull_request:
+    paths: ['cpu/**', '.github/workflows/wpu-cpu.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: cpu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+  pdp11-unix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: cpu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run setup:pdp11
+      - run: npm run test:pdp11
