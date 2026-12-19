@@ -1,4 +1,4 @@
-# WPU CPU Workbench v0.6
+# WPU CPU Workbench v0.7
 
 WPU is a multi-architecture browser-hosted virtual computer. All emulation runs on the browser device; the local server serves static files only.
 
@@ -8,15 +8,15 @@ WPU is a multi-architecture browser-hosted virtual computer. All emulation runs 
 |---|---|---|
 | [pdp11-system/](pdp11-system/) | JavaScript PDP-11/45 and 11/70 full-system | **UNIX V5 and 2.9BSD** verified real guest shell, file operations; UNIX V5 guest C compilation and disk export/remount |
 | [z180/](z180/) | WPU Z180 extension + Z80 interpreter, 20-bit MMU | Native machine code and real CP/M 2.2, verified |
-| [cpm/](cpm/) | Native JS 8080 / 8085 / Z80 / Z180 + floppy | **Bundled genuine CP/M 2.2**; guest filesystem, COM programs, disk writes tested on all four |
+| [cpm/](cpm/) | Native JS 8080 / 8085 / Z80 / Z180 + floppy | **Bundled genuine CP/M 2.2**; guest filesystem, COM programs and four-drive disk writes/extraction tested on all four |
 | [atarist/](atarist/) | EstyJS full-system Motorola 68000 | **EmuTOS 1.4 graphical desktop**; real FAT12 files and GEMDOS program tested (optional setup) |
 | [intel8085/](intel8085/) | WPU native JS Intel 8085 | Native firmware and real CP/M 2.2; RIM/SIM, serial and interrupt pins |
 | [m6809/](m6809/) | 6809js + Multicomp09 hardware | Real CamelForth arithmetic; **experimental NitrOS-9** kernel banner, no shell yet |
 | [src/](src/) | WPU native JavaScript RV32IM | Built-in Monitor OS and compatible bare-metal RV32 ELF |
 | [riscv/](riscv/) | riscv-rust full-system WASM | **Bundled xv6** (tested to actual shell and user program); compatible RISC-V Linux firmware/disk upload |
 | [x86/](x86/) | WPU native JavaScript 8086 subset | Built-in boot-sector monitor, compatible boot sectors, tiny COM executables |
-| [intel/](intel/) | Generic IA-32 v86 WASM profile | Compatible 32-bit x86 PC OS images after PC setup |
-| [amd/](amd/) | Same IA-32 v86 WASM engine | Compatible 32-bit x86 PC OS images after PC setup |
+| [intel/](intel/) | Generic IA-32 v86 WASM profile | **FreeDOS** shell, commands and file write/read verified; compatible 32-bit PC images after setup |
+| [amd/](amd/) | Same IA-32 v86 WASM engine | **FreeDOS** shell, commands and file write/read verified; compatible 32-bit PC images after setup |
 | [arm/](arm/) | arm-js ARMv7-A JavaScript | Upstream Linux 3.10.29 (tested to shell and command with locally installed assets) |
 | [nvidia/](nvidia/) | ARMv7 compatibility profile | Generic ARMv7 guest only; not NVIDIA silicon, ARM64 or CUDA/GPU |
 | [openrisc/](openrisc/) | jor1k JavaScript full-system | **Linux 5.8 / BusyBox** (tested to real shell and command) |
@@ -25,6 +25,7 @@ WPU is a multi-architecture browser-hosted virtual computer. All emulation runs 
 | [powerpc/](powerpc/) | WPU PowerPC 32-bit big-endian integer subset | Native monitor, compatible flat raw/static ELF32 binaries |
 | [m68k/](m68k/) | WPU Motorola 68000 integer subset | Native monitor, compatible flat raw/static ELF32 binaries |
 | [mos6502/](mos6502/) | WPU MOS 6502 subset | Native monitor and compatible raw firmware |
+| [w65c02/](w65c02/) | WPU WDC CMOS 65C02 subset | Native BCD, extended instructions, IRQ/NMI and monitor; compatible raw firmware |
 | [z80/](z80/) | Z80.js MIT interpreter | Native monitor, raw binary, limited hosted CP/M console COM |
 | [intel4004/](intel4004/) | WPU native JS: Intel 4004 | Compatible raw firmware |
 | [pdp11/](pdp11/) | WPU native JS: DEC PDP-11 | Compatible raw firmware |
@@ -53,6 +54,7 @@ Optional system engines (one-time Internet setup, local execution afterwards):
 
 ```sh
 npm run setup:pc
+npm run setup:pc-demo  # optional pinned FreeDOS image
 npm run setup:arm
 npm run setup:openrisc
 npm run setup:atarist
@@ -62,7 +64,7 @@ npm run setup:pdp11  # Node.js 22.15+ for Zstandard disk extraction
 
 The Intel/AMD PC profiles share a generic x86-32 engine rather than simulating different vendor microarchitectures. The ARM backend models an ARMv7 VExpress machine and is not a specific NVIDIA or Raspberry Pi board.
 
-Tests: `npm test` verifies CP/M boot/COM execution/persistent virtual disk changes on all four profiles, 8085 pin semantics and covers the native cores, their instruction semantics, real GCC-compiled x86-64 C ELF execution, the native RV32 core, x86 subset, real xv6 shell boot, guest executable loading, worker and server. After downloading ARM assets, `npm run test:arm` runs an independent ARM Linux shell smoke test. The optional v86 integration still requires a browser and disk image to verify OS compatibility. OpenRISC has a separate real-boot test: `npm run test:openrisc`. AArch64 now has a native instruction subset, not a full ARM64 Linux machine. The new native x86-64, RV64IM and LA64 models execute real integer instructions but do not boot stock 64-bit operating systems. No NVIDIA GPU or CUDA emulator is implemented. `npm run test:atarist` verifies the EmuTOS desktop, FAT12 directory, actual GEMDOS program, and keyboard return to desktop. `npm run test:m6809` verifies CamelForth arithmetic and NitrOS-9 kernel banner, but does not claim boot to a usable NitrOS-9 shell. The optional retro boards require pinned assets installed first. The GitHub Actions workflow runs native tests and the PDP-11 system test separately. `npm run test:pdp11` verifies both PDP-11 profiles and actual UNIX V5/2.9BSD boot, guest tasks, native guest C compilation and exported disk persistence. CP/M now also supports building a boot disk from selected local 8.3 files.
+Tests: `npm test` verifies CP/M boot/COM execution/persistent virtual disk changes on all four profiles, 8085 pin semantics and covers the native cores, their instruction semantics, real GCC-compiled x86-64 C ELF execution, the native RV32 core, x86 subset, real xv6 shell boot, guest executable loading, worker and server. After downloading ARM assets, `npm run test:arm` runs an independent ARM Linux shell smoke test. The optional v86 integration has a headless real FreeDOS boot/command and file write/read test: run the PC and PC-demo setup commands then `npm run test:pc`. Other operating systems require individual verification. OpenRISC has a separate real-boot test: `npm run test:openrisc`. AArch64 now has a native instruction subset, not a full ARM64 Linux machine. The new native x86-64, RV64IM and LA64 models execute real integer instructions but do not boot stock 64-bit operating systems. No NVIDIA GPU or CUDA emulator is implemented. `npm run test:atarist` verifies the EmuTOS desktop, FAT12 directory, actual GEMDOS program, and keyboard return to desktop. `npm run test:m6809` verifies CamelForth arithmetic and NitrOS-9 kernel banner, but does not claim boot to a usable NitrOS-9 shell. The optional retro boards require pinned assets installed first. The GitHub Actions workflow runs native tests, the FreeDOS PC test and the PDP-11 system test separately. `npm run test:pdp11` verifies both PDP-11 profiles and actual UNIX V5/2.9BSD boot, guest tasks, native guest C compilation and exported disk persistence. CP/M also supports building a boot disk from local 8.3 files, mounting drives B:–D:, and extracting individual guest files.
 
 ---
 
@@ -162,7 +164,7 @@ A standalone machine-mode kernel uses **Boot kernel ELF** and its own libraries/
 
 ## Existing PC operating systems
 
-The **x86 PC** tab loads compatible local ISO, floppy or raw hard-drive images using upstream [v86](https://github.com/copy/v86), including suitable FreeDOS and 32-bit Linux images. Follow [local asset setup](pc-assets/README.md) first. v86 is not included in the repository, and is not an implementation of the WPU RV32 CPU. Existing OS compatibility depends on upstream v86; booting the optional backend has not been verified by WPU's native test suite.
+The **x86 PC** tab loads compatible local ISO, floppy or raw hard-drive images using upstream [v86](https://github.com/copy/v86), including suitable FreeDOS and 32-bit Linux images. Follow [local asset setup](pc-assets/README.md) first. v86 is not included in the repository, and is not an implementation of the WPU RV32 CPU. Existing OS compatibility depends on upstream v86; FreeDOS is boot-tested independently with `npm run test:pc`. The browser UI is not covered by that headless test; other guests require separate compatibility testing.
 
 ## Scope and safety
 

@@ -64,7 +64,7 @@ for(const type of ['kernel','app'])$(type).onchange=async e=>{
 // Optional, deliberately separate x86-compatible virtual PC backend.
 let emulator=null, pcReady=false, booting=false, scriptPromise=null;
 function setPCStatus(text,error=false){$('pcStatus').textContent=text;$('pcStatus').className='status '+(error?'error':'');}
-function pcButtons(){for(const id of ['pcRun','pcPause','pcReset'])$(id).disabled=!pcReady;$('pcStop').disabled=!emulator;$('pcBoot').disabled=booting;}
+function pcButtons(){for(const id of ['pcRun','pcPause','pcReset'])$(id).disabled=!pcReady||booting;$('pcStop').disabled=!emulator||booting;$('pcBoot').disabled=booting;$('pcDemo').disabled=booting;}
 function loadV86(){
   if(globalThis.V86)return Promise.resolve();
   if(!scriptPromise)scriptPromise=new Promise((resolve,reject)=>{
@@ -81,20 +81,23 @@ async function destroyPC(){
   const text=document.createElement('div');text.style.cssText='white-space:pre;font:14px monospace;line-height:14px';
   const canvas=document.createElement('canvas');canvas.style.display='none';$('pcScreen').append(text,canvas);
 }
-$('pcBoot').onclick=async()=>{
+async function bootPC(demo=false){
   if(booting)return;
   const image=$('pcImage').files[0];
-  if(!image){$('pcError').textContent='Choose a bootable disk image first.';return;}
-  if(image.size>768*1024*1024){$('pcError').textContent='Image exceeds the 768 MiB local buffer limit.';return;}
+  if(!demo&&!image){$('pcError').textContent='Choose a bootable disk image first.';return;}
+  if(!demo&&image.size>768*1024*1024){$('pcError').textContent='Image exceeds the 768 MiB local buffer limit.';return;}
   booting=true;pcButtons();$('pcError').textContent='';setPCStatus('Loading');
   try{
     await loadV86();
     for(const asset of ['v86.wasm','seabios.bin','vgabios.bin']){
       const response=await fetch('./pc-assets/'+asset,{method:'HEAD'});if(!response.ok)throw Error('Missing pc-assets/'+asset);
     }
+    const device=demo?'fda':$('pcDevice').value;
+    let bytes;
+    if(demo){const response=await fetch('./pc-assets/freedos722.img');if(!response.ok)throw Error('Run npm run setup:pc-demo to install the demonstration disk');bytes=await response.arrayBuffer();if(bytes.byteLength!==737280)throw Error('Invalid FreeDOS demonstration disk size');}
+    else bytes=await image.arrayBuffer();
     await destroyPC();
-    const device=$('pcDevice').value;
-    emulator=new globalThis.V86({wasm_path:'./pc-assets/v86.wasm',bios:{url:'./pc-assets/seabios.bin'},vga_bios:{url:'./pc-assets/vgabios.bin'},memory_size:Number($('pcRam').value)*1048576,vga_memory_size:8*1048576,boot_order:{cdrom:0x213,hda:0x132,fda:0x231}[device],screen_container:$('pcScreen'),[device]:{buffer:await image.arrayBuffer()},autostart:false});
+    emulator=new globalThis.V86({wasm_path:'./pc-assets/v86.wasm',bios:{url:'./pc-assets/seabios.bin'},vga_bios:{url:'./pc-assets/vgabios.bin'},memory_size:Number($('pcRam').value)*1048576,vga_memory_size:8*1048576,boot_order:{cdrom:0x213,hda:0x132,fda:0x231}[device],screen_container:$('pcScreen'),[device]:{buffer:bytes},autostart:false});
     const current=emulator;
     emulator.add_listener('emulator-ready',async()=>{
       if(emulator!==current)return;
@@ -105,7 +108,8 @@ $('pcBoot').onclick=async()=>{
     // Allow recovery from asynchronous initialization failures.
     setTimeout(()=>{if(emulator===current&&!pcReady){booting=false;pcButtons();setPCStatus('Check assets',true);$('pcError').textContent='Initialization did not complete. Check the v86 asset versions and browser console.';}},30000);
   }catch(err){booting=false;pcButtons();$('pcError').textContent=err.message;setPCStatus('Failed',true);}
-};
+}
+$('pcBoot').onclick=()=>bootPC(false);$('pcDemo').onclick=()=>bootPC(true);
 $('pcRun').onclick=async()=>{try{await emulator.run();setPCStatus('Running');}catch(e){$('pcError').textContent=e.message;}};
 $('pcPause').onclick=async()=>{try{await emulator.stop();setPCStatus('Paused');}catch(e){$('pcError').textContent=e.message;}};
 $('pcReset').onclick=()=>{try{emulator.restart();}catch(e){$('pcError').textContent=e.message;}};

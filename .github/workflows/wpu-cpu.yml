@@ -36,3 +36,17 @@ jobs:
           node-version: '24'
       - run: npm run setup:pdp11
       - run: npm run test:pdp11
+  pc-freedos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: cpu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run setup:pc
+      - run: npm run setup:pc-demo
+      - run: npm run test:pc

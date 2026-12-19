@@ -9,6 +9,7 @@ Each architecture has an independent CPU implementation or attributed interprete
 | PowerPC32 | 0x1000 | 2 MiB | raw, big-endian ELF32 (EM_PPC) | common integer operations and branch/condition registers, loads/stores |
 | Motorola 68000 | 0x1000 | 2 MiB | raw, big-endian ELF32 (EM_68K) | MOVE/MOVEA/MOVEQ, Bcc, common EA modes, calls, compare, quick arithmetic |
 | MOS 6502 | 0x8000 | 64 KiB | raw | common NMOS integer, stack, branches, zero-page and indexed operations; decimal ADC/SBC fault |
+| [WDC 65C02](../w65c02/) | 0x8000 | 64 KiB | raw | CMOS instructions, valid BCD arithmetic, interrupts, WAI/STP |
 | Zilog Z80 | 0x0000 | 64 KiB | raw, hosted COM | Upstream Z80.js interpreter with WPU I/O and limited hosted BDOS |
 | Zilog Z180 | 0x0000 | 1 MiB physical RAM | raw | Z80-compatible base, extended instructions, bank/common MMU translation |
 | Intel 4004 | 0x0000 | 4 KiB ROM + logical nibble RAM | raw | 4-bit ALU, banked RAM, stack and ROM/RAM I/O |
@@ -27,7 +28,7 @@ A raw file is loaded into RAM and executed from the selected address. Static ELF
 
 ## WPU board ABI
 
-32-bit and 64-bit flat boards: byte UART register base 0x00fff000. On MOS 6502 and PDP-11 the base is 0xff00. Base + 0 is polling receive-ready (1 or 0); base + 1 consumes a byte on read and emits a byte on write; base + 2 halts on write. For Z80, Z180, Intel 8080, Intel 8085, and AVR, I/O ports 0 = data, 1 = receive-ready, 2 = halt. 8051 uses SBUF/SCON and a P1 halt bit; 4004 uses a nibble-packing ROM port bridge. See each architecture README for its exact ABI. The Harvard processors offer a separate address-space selector in the memory inspector. No production machine is implied.
+32-bit and 64-bit flat boards: byte UART register base 0x00fff000. On MOS 6502, WDC 65C02 and PDP-11 the base is 0xff00. Base + 0 is polling receive-ready (1 or 0); base + 1 consumes a byte on read and emits a byte on write; base + 2 halts on write. For Z80, Z180, Intel 8080, Intel 8085, and AVR, I/O ports 0 = data, 1 = receive-ready, 2 = halt. 8051 uses SBUF/SCON and a P1 halt bit; 4004 uses a nibble-packing ROM port bridge. See each architecture README for its exact ABI. The Harvard processors offer a separate address-space selector in the memory inspector. No production machine is implied.
 
 Z80 COM mode loads at 0x0100, provides a return-to-zero stack and intercepts CALL 5 for BDOS functions 0, 1, 2, 6, 9, 11 and 12. This is a hosted console ABI, not CP/M itself; disk calls and other services deliberately fault. For the real guest OS, use [CP/M 2.2 full-system board](../cpm/) with an 8080, 8085, Z80 or Z180 CPU. Use independently obtained compatible programs.
 

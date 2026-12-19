@@ -1,6 +1,6 @@
 {
   "name": "wpu-cpu",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "type": "module",
   "private": true,
   "scripts": {
@@ -17,7 +17,9 @@
     "test:atarist": "node tools/test-atarist.cjs",
     "test:m6809": "node tools/test-m6809.mjs",
     "setup:pdp11": "node tools/setup-retro.mjs pdp11-system",
-    "test:pdp11": "node tools/test-pdp11.cjs && node tools/test-pdp11-worker.cjs"
+    "test:pdp11": "node tools/test-pdp11.cjs && node tools/test-pdp11-worker.cjs",
+    "setup:pc-demo": "node tools/setup-engines.mjs pc-demo",
+    "test:pc": "node tools/test-pc.mjs"
   },
   "engines": {
     "node": ">=18"

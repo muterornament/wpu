@@ -14,7 +14,7 @@ Execution takes place on the user's device. The local web server serves files; i
 - **Multi-architecture emulation:** Explore historical 4-bit, 8-bit and 16-bit processors alongside 32-bit and 64-bit instruction sets.
 - **Real guest execution:** Boot supported operating systems, run guest commands and programs, and experiment with bare-metal binaries.
 - **Processor inspection:** Examine registers, memory and serial output in the native CPU workbenches.
-- **Virtual storage:** Import and export supported disk images, with guest file operations available on selected systems.
+- **Virtual storage:** Import and export supported disk images, including four CP/M floppy drives and individual guest file extraction.
 - **Browser-local computing:** Run the bundled guests without additional downloads after cloning the repository. Optional system engines can be installed and used locally.
 - **Extensible design:** Separate processor folders, shared native board interfaces, guest loaders and automated tests.
 
@@ -73,7 +73,8 @@ Full-system compatibility is tracked separately from native instruction-set emul
 | [EmuTOS 1.4](cpu/atarist/) | Motorola 68000 / Atari ST | Optional; graphical desktop, FAT12 files and GEMDOS application tests |
 | [CamelForth](cpu/m6809/) | Motorola 6809 | Optional; interactive language and arithmetic tests (not a general-purpose OS) |
 | [NitrOS-9](cpu/m6809/) | Motorola 6809 | Experimental; kernel banner reached, usable shell not yet verified |
-| [32-bit x86 PC images](cpu/pc-assets/) | Generic Intel/AMD IA-32 PC | Optional v86 integration; stock OS boot compatibility not yet verified by WPU's automated tests |
+| [FreeDOS](cpu/pc-assets/) | Generic Intel/AMD IA-32 PC | Optional; real kernel boot, DOS prompt, guest commands and file write/read test |
+| Other 32-bit x86 PC images | Generic Intel/AMD IA-32 PC | Optional v86 integration; compatibility not yet verified for other guests |
 
 ### Install optional system engines
 
@@ -81,6 +82,7 @@ Run only the setup commands for the systems you want, from the `cpu/` directory:
 
 ```bash
 npm run setup:pc
+npm run setup:pc-demo  # optional FreeDOS demo disk
 npm run setup:arm
 npm run setup:openrisc
 npm run setup:atarist
@@ -97,7 +99,7 @@ WPU's instructional CPU cores decode and execute machine instructions in JavaScr
 | Family | Processor / ISA implementations |
 | --- | --- |
 | Early Intel | [4004](cpu/intel4004/), [8080](cpu/intel8080/), [8085](cpu/intel8085/), [8051 / MCS-51](cpu/intel8051/) |
-| Classic microprocessors | [MOS 6502](cpu/mos6502/), [Z80](cpu/z80/), [Z180](cpu/z180/), [Motorola 68000](cpu/m68k/), [PDP-11](cpu/pdp11/) |
+| Classic microprocessors | [MOS 6502](cpu/mos6502/), [WDC 65C02](cpu/w65c02/), [Z80](cpu/z80/), [Z180](cpu/z180/), [Motorola 68000](cpu/m68k/), [PDP-11](cpu/pdp11/) |
 | Embedded and RISC | [AVR](cpu/avr/), [MIPS32](cpu/mips/), [PowerPC](cpu/powerpc/), [SPARC V8](cpu/sparc/), [SuperH SH-2](cpu/sh2/) |
 | x86 | [8086 subset](cpu/x86/), [AMD64 / Intel 64 subset](cpu/x86-64/) |
 | RISC-V | [RV32IM](cpu/src/), [RV64IM](cpu/rv64/) |
@@ -140,11 +142,12 @@ cd cpu
 npm test
 ```
 
-The suite covers instruction semantics, guest program loading, CP/M boot and disk writes, xv6 boot, and supporting worker/server behavior. GitHub Actions runs the core suite and a separate PDP-11 system integration job.
+The suite covers instruction semantics, guest program loading, CP/M boot and disk writes, xv6 boot, and supporting worker/server behavior. GitHub Actions runs the core suite and separate PDP-11 and FreeDOS system integration jobs.
 
 Individual system tests are also available after completing the matching setup step:
 
 ```bash
+npm run test:pc
 npm run test:arm
 npm run test:openrisc
 npm run test:atarist

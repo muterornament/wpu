@@ -10,7 +10,7 @@ export const DISK_SIZE=77*26*128, SYSTEM_SIZE=2*26*128;
 const SKEW=[1,7,13,19,25,5,11,17,23,3,9,15,21,2,8,14,20,26,6,12,18,24,4,10,16,22];
 const ascii=s=>new TextEncoder().encode(s);
 export function blankDisk(system){if(system.length!==SYSTEM_SIZE)throw Error('Expected exactly 6656 bytes of CP/M system tracks');const disk=new Uint8Array(DISK_SIZE).fill(0xe5);disk.set(system);return disk;}
-function physicalRecord(record){const track=2+Math.floor(record/26),sec=SKEW[record%26];return (track*26+sec-1)*128;}
+export function physicalRecord(record){const track=2+Math.floor(record/26),sec=SKEW[record%26];return (track*26+sec-1)*128;}
 function setRecord(disk,record,bytes){disk.set(bytes,physicalRecord(record));}
 // A fresh disk builder, not a host implementation of the guest filesystem.
 export function makeDisk(system,files={}){
@@ -39,16 +39,21 @@ export function mul180Program(){
 export function demoFiles(arch='8080'){const files={'README.TXT':'WPU real CP/M 2.2\r\nDIR lists the disk. TYPE README.TXT reads it. HELLO and COUNT execute guest COM code.\r\n','HELLO.COM':helloProgram(),'COUNT.COM':countProgram()};if(arch==='z180')files['MUL180.COM']=mul180Program();return files;}
 export function demoDisk(system,arch='8080'){return makeDisk(system,demoFiles(arch));}
 export class Machine{
- constructor({arch='8080',disk,onOutput=()=>{}}){
+ constructor({arch='8080',disk,disks=[],onOutput=()=>{}}){
   if(!['8080','8085','z80','z180'].includes(arch))throw Error('Unsupported CPU profile');
   if(!(disk instanceof Uint8Array)||disk.length!==DISK_SIZE)throw Error('Boot image must be 256256 bytes (77 tracks, 26 sectors of 128 bytes)');
-  this.disk=disk.slice();this.arch=arch;this.onOutput=onOutput;this.reads=0;this.writes=0;this.reset();
+  if(!Array.isArray(disks)||disks.length>3)throw Error('Expected up to three secondary disks');
+  this.disks=[disk.slice(),...Array.from({length:3},(_,i)=>disks[i]==null?null:Machine.copyDisk(disks[i]))];this.arch=arch;this.onOutput=onOutput;this.reads=0;this.writes=0;this.reset();
  }
+ static copyDisk(disk){if(!(disk instanceof Uint8Array)||disk.length!==DISK_SIZE)throw Error('Disk must be a 256256-byte raw 8-inch SSSD image');return disk.slice();}
+ get disk(){return this.disks[0];}
+ getDisk(drive=0){if(!Number.isInteger(drive)||drive<0||drive>3)throw Error('Invalid drive');const disk=this.disks[drive];if(!disk)throw Error('Drive is empty');return disk;}
+ mount(drive,disk){if(!Number.isInteger(drive)||drive<1||drive>3)throw Error('Only secondary drives B:–D: can be mounted or ejected');this.disks[drive]=disk==null?null:Machine.copyDisk(disk);this.reset();}
  reset(){this.bus=new Bus({size:this.arch==='z180'?1024*1024:65536,uart:this.arch==='z180'?0x100000:0x10000,onOutput:this.onOutput});this.bus.mem.set(this.disk.subarray(0,128));this.drive=0;this.track=0;this.sector=1;this.dma=0x80;this.status=0;this.bus.inPort=p=>this.inPort(p);this.bus.outPort=(p,v)=>this.outPort(p,v);this.cpu=new (this.arch==='8080'?I8080:this.arch==='8085'?I8085:this.arch==='z180'?Z180:Z80)(this.bus,0,{mode:'raw'});}
  input(text){this.bus.input(String(text).replace(/\r?\n/g,'\r').replace(/\x7f/g,'\b'));}
- inPort(p){switch(p){case 0:return this.bus.rx.length?255:0;case 1:return this.bus.rx.shift()??0;case 2:return 255;case 4:return 26;case 6:return 2;case 10:return this.drive===0?255:0;case 14:return this.status;case 18:return this.drive===0?0:255;default:return 255;}}
+ inPort(p){switch(p){case 0:return this.bus.rx.length?255:0;case 1:return this.bus.rx.shift()??0;case 2:return 255;case 4:return 26;case 6:return 2;case 10:return this.disks[this.drive]?255:0;case 14:return this.status;case 18:return this.disks[this.drive]?0:255;default:return 255;}}
  outPort(p,v){switch(p){case 1:this.onOutput(v);break;case 10:this.drive=v&15;break;case 11:this.track=v;break;case 12:this.sector=this.sector&0xff00|v;break;case 17:this.sector=this.sector&255|v<<8;break;case 15:this.dma=this.dma&0xff00|v;break;case 16:this.dma=this.dma&255|v<<8;break;case 13:this.status=this.transfer(v);break;}}
- transfer(cmd){if(this.drive)return 1;if(this.track>=77)return 2;if(this.sector<1||this.sector>26)return 3;if(cmd!==0&&cmd!==1)return 7;const at=(this.track*26+this.sector-1)*128;for(let i=0;i<128;i++){const addr=(this.dma+i)&65535;if(cmd===0)this.bus.mem[addr]=this.disk[at+i];else this.disk[at+i]=this.bus.mem[addr];}if(cmd===0)this.reads++;else this.writes++;return 0;}
+ transfer(cmd){const disk=this.disks[this.drive];if(!disk)return 1;if(this.track>=77)return 2;if(this.sector<1||this.sector>26)return 3;if(cmd!==0&&cmd!==1)return 7;const at=(this.track*26+this.sector-1)*128;for(let i=0;i<128;i++){const addr=(this.dma+i)&65535;if(cmd===0)this.bus.mem[addr]=disk[at+i];else disk[at+i]=this.bus.mem[addr];}if(cmd===0)this.reads++;else this.writes++;return 0;}
  run(n){this.cpu.run(n);}
- snapshot(){return {...this.cpu.snapshot(),reads:this.reads,writes:this.writes,track:this.track,sector:this.sector};}
+ snapshot(){return {...this.cpu.snapshot(),reads:this.reads,writes:this.writes,track:this.track,sector:this.sector,drive:this.drive,mounted:this.disks.map(Boolean)};}
 }

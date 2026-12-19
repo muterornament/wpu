@@ -57,4 +57,9 @@ if(mode==='arm'){
     await install(path.join(dest,file),bytes);
   }
   console.log('PC assets ready. npm start -> Intel / AMD PC');
-}else throw Error('Usage: node tools/setup-engines.mjs arm|pc [--from SOURCE]');
+}else if(mode==='pc-demo'){
+  const ref='db92d8fd4a53dbd73b8e0588bb4bd8fe37a1975a',file='freedos722.img';
+  const bytes=from?await readFile(path.join(from,file)):await download('https://raw.githubusercontent.com/copy/images/'+ref+'/'+file);
+  await install(path.join(root,'pc-assets',file),bytes,'ec7a4cf9fc9a30adbc83c5b4755c637568a74d9a');
+  console.log('FreeDOS demonstration disk ready. npm start -> Intel / AMD PC -> Boot FreeDOS demo');
+}else throw Error('Usage: node tools/setup-engines.mjs arm|pc|pc-demo [--from SOURCE]');
