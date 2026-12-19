@@ -1,0 +1,156 @@
+[
+  {
+    "repo": "s-macke/jor1k",
+    "ref": "3c7103badda04aa899df779a258b7f2c22f04b95",
+    "path": "demos/jor1k-worker-min.js",
+    "out": "jor1k-worker-min.js",
+    "sha": "fe49c56fd62e585999f3213687eb675528ce07eb"
+  },
+  {
+    "repo": "s-macke/jor1k",
+    "ref": "3c7103badda04aa899df779a258b7f2c22f04b95",
+    "path": "LICENSE.md",
+    "out": "LICENSE.jor1k.md",
+    "sha": "c8d1008cc9fb22e8a949cb126d968b14f2d84671"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs-compile.json",
+    "out": "sysroot/basefs-compile.json",
+    "sha": "9e231e1f53e18da8f5aa5b1dbd1a195edc83b5cf"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/bin/busybox.bz2",
+    "out": "sysroot/basefs/bin/busybox.bz2",
+    "sha": "081b369635ebea95c8ab77e79b3bbfd42b4ace9c"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/fstab",
+    "out": "sysroot/basefs/etc/fstab",
+    "sha": "48def5ac84860ce70df27f623f7ba477c670ff06"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/group",
+    "out": "sysroot/basefs/etc/group",
+    "sha": "e1f50c6695861deae6913d80785bc330aba399b5"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/host.conf",
+    "out": "sysroot/basefs/etc/host.conf",
+    "sha": "ca6e7627c3ac789824c3314cf47e2d7f5d0af2c7"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/inetd.conf",
+    "out": "sysroot/basefs/etc/inetd.conf",
+    "sha": "1dd0b69d7708b9eaa4586211b9fd6831714fadd6"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/init.d/rcS",
+    "out": "sysroot/basefs/etc/init.d/rcS",
+    "sha": "e791dfd151deda1541dd18b350792cf5f2c364c4"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/init.d/rcS-compile",
+    "out": "sysroot/basefs/etc/init.d/rcS-compile",
+    "sha": "569f44d35a1758457050a3de1c4e439fdd87157f"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/inittab",
+    "out": "sysroot/basefs/etc/inittab",
+    "sha": "41f10c99d40f48c0464ca54bb5f7ffdd76ed6912"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/network/interfaces",
+    "out": "sysroot/basefs/etc/network/interfaces",
+    "sha": "ddae99c1f3d1f3798f04e17e69ee3ca8a240f3d7"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/nsswitch.conf",
+    "out": "sysroot/basefs/etc/nsswitch.conf",
+    "sha": "5477636c09c85a5df0414963997f52696722c2b2"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/passwd",
+    "out": "sysroot/basefs/etc/passwd",
+    "sha": "0c9d909838d56306c63c91dec1f1f91f5060ea49"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/etc/services",
+    "out": "sysroot/basefs/etc/services",
+    "sha": "c95b1bf774fd1b74bedf1b83b4b6d57e7d52e32d"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/root/profile",
+    "out": "sysroot/basefs/root/profile",
+    "sha": "1ece6d3e6d141990477a3effadef47d0020660d1"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/root/profile-compile",
+    "out": "sysroot/basefs/root/profile-compile",
+    "sha": "5a0a421ec34d01c6993aa8104ab5f4145dfe46c8"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/usr/bin/help",
+    "out": "sysroot/basefs/usr/bin/help",
+    "sha": "c0c278b1f1eb9f636944ed99954c515eb9267461"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/usr/bin/recompile",
+    "out": "sysroot/basefs/usr/bin/recompile",
+    "sha": "eab910c662674b630b0c29ddb545508c92f68580"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/usr/bin/showmenu",
+    "out": "sysroot/basefs/usr/bin/showmenu",
+    "sha": "fc1d18d37615861aed3090b4f71bcc73775312e8"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "basefs/usr/share/udhcpc/default.script",
+    "out": "sysroot/basefs/usr/share/udhcpc/default.script",
+    "sha": "2a917eb6ce87e2b2e760f2314a3f2bcb398736b7"
+  },
+  {
+    "repo": "s-macke/jor1k-sysroot",
+    "ref": "4c4219592a7ea3c9c8510ec00801c24c01f25cc0",
+    "path": "kernel/vmlinux.bin.bz2",
+    "out": "sysroot/kernel/vmlinux.bin.bz2",
+    "sha": "d5d5803ccf9ddeae6050c15ba328411ede90cb6a"
+  }
+]
