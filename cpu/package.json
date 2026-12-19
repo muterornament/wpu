@@ -1,0 +1,12 @@
+{
+  "name": "wpu-cpu",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node tools/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build:guest": "node tools/build-guests.mjs"
+  },
+  "engines": {"node": ">=18"}
+}

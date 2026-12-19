@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>WPU · CPU Workbench</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header><div class="brand"><span class="chip" aria-hidden="true">W</span><div><h1>WPU CPU</h1><p>Browser machine workbench</p></div></div><span class="version">v0.1 · local execution</span></header>
+  <nav aria-label="Machine type"><button id="rvTab" class="tab active" aria-pressed="true">RISC-V / native JS</button><button id="pcTab" class="tab" aria-pressed="false">x86 PC / v86</button></nav>
+  <main>
+    <section id="rvPanel">
+      <div class="toolbar">
+        <div><h2 id="machineName">Monitor OS</h2><div id="machineDetails" class="muted">RV32IM · 16 MiB RAM</div></div>
+        <div class="controls">
+          <span id="status" class="status" role="status">Starting</span>
+          <button id="run" class="primary">Run</button><button id="pause">Pause</button><button id="step">Step</button><button id="reset">Reset</button>
+        </div>
+      </div>
+      <div class="workbench">
+        <div class="left">
+          <article class="card terminal-card">
+            <div class="card-heading"><h3>UART console</h3><button id="clear" class="small">Clear display</button></div>
+            <pre id="terminal" tabindex="0" aria-label="Guest serial output"></pre>
+            <form id="inputForm"><span aria-hidden="true">›</span><input id="input" aria-label="Send a guest command" autocomplete="off" placeholder="Type help, info, run or halt"><button type="submit">Send</button></form>
+          </article>
+          <article class="card"><h3>Boot images</h3><p class="muted">Use an RV32IM little-endian ELF. Loading an image resets the machine.</p>
+            <div class="files">
+              <label class="file-button">Boot kernel ELF<input id="kernel" type="file" accept=".elf,.bin,application/octet-stream"></label>
+              <label class="file-button">Load app ELF<input id="app" type="file" accept=".elf,application/octet-stream"></label>
+              <button id="builtIn">Restore Monitor OS</button>
+            </div>
+            <div id="rvError" role="alert"></div>
+          </article>
+        </div>
+        <aside class="right">
+          <article class="card"><h3>Processor</h3>
+            <dl class="stats"><div><dt>Program counter</dt><dd id="pc">—</dd></div><div><dt>Privilege</dt><dd id="mode">—</dd></div><div><dt>Cycles</dt><dd id="cycles">—</dd></div><div><dt>Retired</dt><dd id="retired">—</dd></div></dl>
+            <div class="registers" id="registers" aria-label="Register values"></div>
+          </article>
+          <article class="card"><h3>Memory inspector</h3><form id="memoryForm"><input id="address" value="0x80000000" aria-label="Physical memory address"><button type="submit">Read</button></form><pre id="memory">Enter a physical RAM address.</pre></article>
+        </aside>
+      </div>
+    </section>
+    <section id="pcPanel" hidden>
+      <div class="toolbar"><div><h2>x86 PC</h2><p class="muted">Compatible 32-bit guest systems · independent v86 engine</p></div><span id="pcStatus" class="status" role="status">Not started</span></div>
+      <div class="workbench">
+        <article class="card"><div class="card-heading"><h3>Display</h3><span class="muted">Click inside to use keyboard</span></div><div id="pcScreen" tabindex="0"><div style="white-space:pre;font:14px monospace;line-height:14px"></div><canvas style="display:none"></canvas></div>
+        <div class="controls pc-controls"><button id="pcRun" disabled>Run</button><button id="pcPause" disabled>Pause</button><button id="pcReset" disabled>Reset</button><button id="pcStop" disabled>Power off</button></div></article>
+        <article class="card"><h3>Boot configuration</h3><p class="muted">Install local v86 assets first. See <a href="./pc-assets/README.md" target="_blank" rel="noopener">setup instructions</a>.</p>
+          <label class="field">RAM<select id="pcRam"><option value="32">32 MiB</option><option value="64">64 MiB</option><option value="128" selected>128 MiB</option><option value="256">256 MiB</option><option value="512">512 MiB</option></select></label>
+          <label class="field">Boot device<select id="pcDevice"><option value="cdrom">CD-ROM / ISO</option><option value="hda">Hard disk image</option><option value="fda">Floppy disk image</option></select></label>
+          <label class="field">Local image<input id="pcImage" type="file" accept=".iso,.img,.ima,.bin,.raw"></label>
+          <button id="pcBoot" class="primary full">Boot selected image</button>
+          <p class="muted">Disk writes are temporary. The original image is not modified. Use a compatible legal image; 64-bit operating systems are not supported.</p>
+          <div id="pcError" role="alert"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>Native RV32IM interpreter · no backend server required for emulation <a href="./README.md">Documentation</a></footer>
+  <script type="module" src="./src/ui.js"></script>
+</body></html>

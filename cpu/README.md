@@ -1,0 +1,132 @@
+# WPU CPU Workbench
+
+A browser-hosted virtual computer with a **native, pure JavaScript RV32IM CPU**. WPU executes genuine RISC-V machine instructions and loads standard ELF32 binaries. No WebAssembly or external emulator is used by the native processor.
+
+The optional x86 PC tab is a separate integration with the upstream v86 emulator for compatible existing PC operating systems. It uses WebAssembly and requires local v86/BIOS files; see [PC asset setup](pc-assets/README.md).
+
+## Run on Windows, Linux or macOS
+
+Install Node.js 18+ and then:
+
+```sh
+git clone https://github.com/muterornament/wpu.git
+cd wpu/cpu
+npm start
+```
+
+Open **http://127.0.0.1:8080**. No npm install, compiler, backend, or network connection is required for native mode. The HTTP server simply serves static assets. Alternatively use any static web server pointed at `cpu/`; do not open `index.html` as a file URL because browsers restrict module workers.
+
+The prebuilt Monitor OS kernel starts automatically. Enter these commands in the UART console:
+
+| Command | Guest behavior |
+|---|---|
+| `help` | Display guest commands |
+| `info` | Print guest platform information |
+| `run` | Switch to user mode and execute the loaded ELF application |
+| `halt` | Power off through the guest control register |
+
+The built-in independent ELF application prints a message, performs integer multiplication and division, outputs **6 x 7 = 42**, then requests exit via ECALL. No host-side shell command parser is involved.
+
+You can pause, single-step, reset, examine all 32 integer registers, see PC/counters and inspect physical RAM. Use **Boot kernel ELF** for a standalone RV32IM bare-metal OS or firmware. Use **Load app ELF** to reset the Monitor OS and install a compatible user-mode app. **Restore Monitor OS** resets to the bundled kernel and application.
+
+## Architecture
+
+```
+Browser UI / UART terminal / debugger
+             │ messages
+             ▼
+     Web Worker / execution slices
+             │
+       RV32IM interpreter
+      registers / CSRs / traps
+             │
+        physical memory bus
+        ├─ RAM / ELF segments
+        ├─ polling UART
+        ├─ CLINT-like timer and software interrupt
+        └─ app-entry and power control registers
+```
+
+The CPU implements 32-bit integer control flow, arithmetic, logical operations, aligned loads/stores, M extension multiplication/division and remainders, machine/user privilege modes, selected machine CSRs, ECALL/EBREAK/MRET/WFI, software and timer interrupts, and basic instruction/data/access fault handling. FENCE is a no-op on this single-hart interpreter. Binary execution happens in a worker in bounded slices so the UI stays responsive.
+
+### Native memory map
+
+| Physical address | Function |
+|---|---|
+| `0x80000000` | RAM base / Monitor kernel entry (16 MiB default) |
+| `0x8003f000` | Monitor kernel stack top |
+| `0x80040000..0x800dffff` | Monitor application PT_LOAD range |
+| `0x800ff000` | Monitor user stack top |
+| `0x10000000` | UART byte transmit/receive |
+| `0x10000005` | UART line status (bit 0 RX ready, bit 5/6 TX ready) |
+| `0x10001000` | Read-only 32-bit loaded app entry (0 if absent) |
+| `0x10001004` | Write 32-bit `0x5555` to power off |
+| `0x02000000` | Software interrupt MSIP |
+| `0x02004000/04` | 64-bit timer compare, low/high |
+| `0x0200bff8/fc` | 64-bit timer counter, low/high |
+
+Timer time advances one tick per attempted execution step, not real-world nanoseconds.
+
+## Build guest binaries
+
+```sh
+npm run build:guest
+npm test
+```
+
+The dependency-free two-pass assembler builds the included assembly sources into ELF32 files in `guest/build/` and updates `src/builtin.js`, the generated browser firmware bundle. The assembler intentionally supports only the instruction and directive subset needed by the included examples. For general programs use a real RISC-V cross-toolchain.
+
+### Run your own RV32IM program
+
+The loader accepts little-endian RISC-V ELF32 ET_EXEC binaries with physical/virtual addresses equal; use the RV32IM/ILP32 target (no compressed instructions or hardware floating point). An executable must have a valid entry point and at least one loadable segment.
+
+For the Monitor OS ABI, programs must fit the app address range; no libc or Linux syscalls are provided. The included [C example](guest/example.c) can be built by a RISC-V bare-metal GCC toolchain (having RV32IM support):
+
+```sh
+riscv64-unknown-elf-gcc -march=rv32im -mabi=ilp32 -O2 -ffreestanding -fno-stack-protector -fno-pic -fno-pie -msmall-data-limit=0 -nostdlib -Wl,--no-relax -T guest/app.ld guest/example.c -o example.elf
+```
+
+Upload `example.elf` using **Load app ELF** and enter `run`. The GCC example is provided for external toolchains; this repository's automated tests use the included assembler, not GCC.
+
+Monitor ABI: set a7 to the syscall number and a0 to the argument, then issue `ecall`. Syscall 0 exits to the shell; 1 prints the low byte of a0 (returns 0); 2 blocks until a byte is received (returns byte in a0). Unknown calls return -38. Applications should terminate via syscall 0.
+
+A standalone machine-mode kernel uses **Boot kernel ELF** and its own libraries/drivers, trap handlers and guest ABI. The harness initializes PC from ELF and SP near the end of RAM.
+
+## Existing PC operating systems
+
+The **x86 PC** tab loads compatible local ISO, floppy or raw hard-drive images using upstream [v86](https://github.com/copy/v86), including suitable FreeDOS and 32-bit Linux images. Follow [local asset setup](pc-assets/README.md) first. v86 is not included in the repository, and is not an implementation of the WPU RV32 CPU. Existing OS compatibility depends on upstream v86; booting the optional backend has not been verified by WPU's native test suite.
+
+## Scope and safety
+
+This is a useful early emulator, not a production-complete PC or RISC-V platform. Native mode does **not** implement RISC-V A/C/F/D extensions, S-mode, an MMU/Sv32, PMP, PLIC, graphics, network, persistent storage, multicore, or a complete privileged ISA. It cannot directly boot ordinary Linux, Android, Windows or existing arbitrary desktop applications on the native RV32 core. The Monitor is a small freestanding demonstration OS with a shell and syscall dispatcher, not a general-purpose multi-process operating system. User-mode code is not memory-isolated from the Monitor kernel: run trusted guest code only. Browser emulation isolates the physical memory array from the host, but this project is not a security sandbox.
+
+## Source tree
+
+```
+cpu/
+  index.html             browser workbench
+  style.css
+  src/
+    rv32.js              JavaScript instruction decoder/interpreter
+    machine.js           physical bus, RAM, UART, timer
+    elf.js               validated executable loader
+    worker.js            CPU execution and debugger messages
+    ui.js                terminal, controls, optional v86 adapter
+    builtin.js           generated guest ELF images
+  guest/
+    kernel.S             Monitor OS kernel
+    hello.S              independent RV32 application
+    example.c            optional cross-compiled C application
+    app.ld               app linker script
+  tools/
+    assemble.mjs         small guest assembler + ELF writer
+    build-guests.mjs
+    server.mjs           localhost static server
+  tests/
+    cpu.test.mjs         native emulator and guest integration tests
+    worker.test.mjs      worker and HTTP server integration tests
+  pc-assets/
+    README.md            optional PC runtime setup
+```
+
+WPU code follows the repository's root license. External assets and guest operating systems retain their respective licenses.
