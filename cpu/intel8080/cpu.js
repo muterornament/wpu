@@ -45,8 +45,8 @@ export class CPU extends Core{
  case 0x2f:this.r[7]=a^255;return;case 0x37:t=1;break;case 0x3f:t=c^1;break;
  case 0xc3:case 0xcb:this.pc=this.word();return;case 0xc9:case 0xd9:this.pc=this.pop();return;
  case 0xcd:case 0xdd:case 0xed:case 0xfd:{const k=this.word();this.push(this.pc);this.pc=k;return;}
- case 0xd3:{const k=this.f();if(k===0)this.bus.onOutput(a);if(k===2)this.bus.halted=true;return;}
- case 0xdb:{const k=this.f();this.r[7]=k===1?Number(!!this.bus.rx.length):k===0?this.bus.rx.shift()??0:255;return;}
+ case 0xd3:{const k=this.f();if(this.bus.outPort)this.bus.outPort(k,a);else{if(k===0)this.bus.onOutput(a);if(k===2)this.bus.halted=true;}return;}
+ case 0xdb:{const k=this.f();this.r[7]=this.bus.inPort?this.bus.inPort(k):k===1?Number(!!this.bus.rx.length):k===0?this.bus.rx.shift()??0:255;return;}
  case 0xe3:{const v=this.pop();this.push(this.pair(2));this.setPair(2,v);return;}
  case 0xe9:this.pc=this.pair(2);return;case 0xeb:{const v=this.pair(2);this.setPair(2,this.pair(1));this.setPair(1,v);return;}
  case 0xf3:this.inte=0;this.ei=0;return;case 0xfb:this.ei=2;return;case 0xf9:this.sp=this.pair(2);return;

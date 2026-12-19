@@ -1,0 +1,156 @@
+[
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/aym-js/aym-emulator.js",
+    "sha": "af4df71c511baf784f5ac343f71f143d234035b6",
+    "out": "estyjs/aym-js/aym-emulator.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/bug.js",
+    "sha": "d8480d755265713e699a9533b0a3f3c18ba99097",
+    "out": "estyjs/bug.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/display.js",
+    "sha": "bbe72296c4ce7cf02d9759393016be967ca6328c",
+    "out": "estyjs/display.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/estyjs.js",
+    "sha": "b6ade5847c29bba463624c3638470231e55df726",
+    "out": "estyjs/estyjs.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/fdc.js",
+    "sha": "848e1f136aec6a4af33d69b12de948eb473ba621",
+    "out": "estyjs/fdc.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/files.js",
+    "sha": "0c50229af685c0396b1e27104c112da3e0e7038f",
+    "out": "estyjs/files.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/io.js",
+    "sha": "335504f78d4146c2776424d23c2281f9700b5d98",
+    "out": "estyjs/io.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/js-unzip.js",
+    "sha": "07c2770ee4659ee4b9cbce302423e154f9c64fc1",
+    "out": "estyjs/js-unzip.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/keyboard.js",
+    "sha": "73c3dae4efb57480a133f109a7c504c15ba02f96",
+    "out": "estyjs/keyboard.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/memory.js",
+    "sha": "2b7427e4be1ed22ec9383a2b7f679528379c3934",
+    "out": "estyjs/memory.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/mfp.js",
+    "sha": "954db7f228136a5941d72799c7bdceb2dc77edc3",
+    "out": "estyjs/mfp.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/processor.js",
+    "sha": "f59fe730e970a6de827c1811d467b4f1c2a4909c",
+    "out": "estyjs/processor.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/rawinflate.js",
+    "sha": "29c9267c9a529f7fba84335266650ecc5aec1038",
+    "out": "estyjs/rawinflate.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/snapshot.js",
+    "sha": "aaeba6fa791392bfdb0ed89fe11c15998db20b06",
+    "out": "estyjs/snapshot.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/sound-processor.js",
+    "sha": "5c6f8fe0effe6f2f068f0a2b1625feaf1dee8c9f",
+    "out": "estyjs/sound-processor.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/sound.js",
+    "sha": "4d8cc26313f5ffe9e8a0abd1c74c7d9cc5caa867",
+    "out": "estyjs/sound.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "estyjs/ym2149.js",
+    "sha": "62d7d76bc0e3b2c645440cd76ab246948eedcf91",
+    "out": "estyjs/ym2149.js"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "etos192us.img",
+    "sha": "ca37dd489173c4ac9f292023f283f069d1ed75cd",
+    "out": "etos192us.img"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "etos256us.img",
+    "sha": "fd087ffc3651935c48c0047182461c06e0df9417",
+    "out": "etos256us.img"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "LICENSE",
+    "sha": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+    "out": "LICENSE"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "README.md",
+    "sha": "0b680c500201b9c7c565eb84212a44a086e247e6",
+    "out": "README.md"
+  },
+  {
+    "repo": "kaiec/EstyJS",
+    "ref": "a4c46095cf99603d9a2ee29ec1185fac1a5379ed",
+    "path": "tools/esty-headless.js",
+    "sha": "964a6a7af5b5720649273cb98d470676bb5df89a",
+    "out": "tools/esty-headless.js"
+  }
+]

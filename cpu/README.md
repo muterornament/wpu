@@ -1,4 +1,4 @@
-# WPU CPU Workbench v0.4
+# WPU CPU Workbench v0.5
 
 WPU is a multi-architecture browser-hosted virtual computer. All emulation runs on the browser device; the local server serves static files only.
 
@@ -6,6 +6,10 @@ WPU is a multi-architecture browser-hosted virtual computer. All emulation runs 
 
 | Folder | Engine | Guest support |
 |---|---|---|
+| [cpm/](cpm/) | Native JS 8080 / 8085 / Z80 + floppy | **Bundled genuine CP/M 2.2**; guest filesystem, COM programs, disk writes tested on all three |
+| [atarist/](atarist/) | EstyJS full-system Motorola 68000 | **EmuTOS 1.4 graphical desktop**; real FAT12 files and GEMDOS program tested (optional setup) |
+| [intel8085/](intel8085/) | WPU native JS Intel 8085 | Native firmware and real CP/M 2.2; RIM/SIM, serial and interrupt pins |
+| [m6809/](m6809/) | 6809js + Multicomp09 hardware | Real CamelForth arithmetic; **experimental NitrOS-9** kernel banner, no shell yet |
 | [src/](src/) | WPU native JavaScript RV32IM | Built-in Monitor OS and compatible bare-metal RV32 ELF |
 | [riscv/](riscv/) | riscv-rust full-system WASM | **Bundled xv6** (tested to actual shell and user program); compatible RISC-V Linux firmware/disk upload |
 | [x86/](x86/) | WPU native JavaScript 8086 subset | Built-in boot-sector monitor, compatible boot sectors, tiny COM executables |
@@ -41,7 +45,7 @@ cd wpu/cpu
 npm start
 ```
 
-Open http://127.0.0.1:8080. The original native RISC-V monitor, native x86 monitor, and real bundled xv6 require no external assets. Open **RISC-V OS → Boot bundled xv6** to boot the real teaching operating system and execute programs.
+Open http://127.0.0.1:8080. The original native RISC-V monitor, native x86 monitor, real bundled xv6 and real bundled CP/M 2.2 require no external assets. Open CP/M to choose an 8080, 8085 or Z80 and try DIR, TYPE README.TXT, HELLO, COUNT and SAVE 1 WORK.BIN. Open **RISC-V OS → Boot bundled xv6** to boot the real teaching operating system and execute programs.
 
 Optional system engines (one-time Internet setup, local execution afterwards):
 
@@ -49,11 +53,13 @@ Optional system engines (one-time Internet setup, local execution afterwards):
 npm run setup:pc
 npm run setup:arm
 npm run setup:openrisc
+npm run setup:atarist
+npm run setup:m6809
 ```
 
 The Intel/AMD PC profiles share a generic x86-32 engine rather than simulating different vendor microarchitectures. The ARM backend models an ARMv7 VExpress machine and is not a specific NVIDIA or Raspberry Pi board.
 
-Tests: `npm test` covers the ten new cores, their instruction semantics, real GCC-compiled x86-64 C ELF execution, the native RV32 core, x86 subset, real xv6 shell boot, guest executable loading, worker and server. After downloading ARM assets, `npm run test:arm` runs an independent ARM Linux shell smoke test. The optional v86 integration still requires a browser and disk image to verify OS compatibility. OpenRISC has a separate real-boot test: `npm run test:openrisc`. AArch64 now has a native instruction subset, not a full ARM64 Linux machine. The new native x86-64, RV64IM and LA64 models execute real integer instructions but do not boot stock 64-bit operating systems. No NVIDIA GPU or CUDA emulator is implemented.
+Tests: `npm test` verifies CP/M boot/COM execution/persistent virtual disk changes on all three profiles, 8085 pin semantics and covers the native cores, their instruction semantics, real GCC-compiled x86-64 C ELF execution, the native RV32 core, x86 subset, real xv6 shell boot, guest executable loading, worker and server. After downloading ARM assets, `npm run test:arm` runs an independent ARM Linux shell smoke test. The optional v86 integration still requires a browser and disk image to verify OS compatibility. OpenRISC has a separate real-boot test: `npm run test:openrisc`. AArch64 now has a native instruction subset, not a full ARM64 Linux machine. The new native x86-64, RV64IM and LA64 models execute real integer instructions but do not boot stock 64-bit operating systems. No NVIDIA GPU or CUDA emulator is implemented. `npm run test:atarist` verifies the EmuTOS desktop, FAT12 directory, actual GEMDOS program, and keyboard return to desktop. `npm run test:m6809` verifies CamelForth arithmetic and NitrOS-9 kernel banner, but does not claim boot to a usable NitrOS-9 shell. The optional retro boards require pinned assets installed first.
 
 ---
 

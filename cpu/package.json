@@ -1,6 +1,6 @@
 {
   "name": "wpu-cpu",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "private": true,
   "scripts": {
@@ -11,7 +11,11 @@
     "setup:pc": "npm install --no-save --ignore-scripts --package-lock=false v86@0.5.494 && node tools/setup-engines.mjs pc",
     "test:arm": "node tools/test-arm.cjs",
     "setup:openrisc": "node tools/setup-openrisc.mjs",
-    "test:openrisc": "node tools/test-openrisc.cjs"
+    "test:openrisc": "node tools/test-openrisc.cjs",
+    "setup:atarist": "node tools/setup-retro.mjs atarist",
+    "setup:m6809": "node tools/setup-retro.mjs m6809",
+    "test:atarist": "node tools/test-atarist.cjs",
+    "test:m6809": "node tools/test-m6809.mjs"
   },
   "engines": {
     "node": ">=18"

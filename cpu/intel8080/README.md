@@ -12,9 +12,13 @@ The decoder and machine state are in [cpu.js](cpu.js). The workbench runs actual
 
 64 KiB RAM; I/O ports 0 data, 1 ready and 2 halt. Start at raw load address.
 
+## Real operating system
+
+[CP/M 2.2 full-system board](../cpm/?cpu=8080) uses this decoder with a real boot loader, OS kernel and floppy ports. The separate bare-metal board retains its own serial-port ABI.
+
 ## Limits
 
-External interrupt event scheduling, accurate T-states and CP/M BIOS/disk hardware are not implemented. No verified full opcode conformance. Unsupported instructions fault rather than pretending execution.
+External interrupt event scheduling, accurate T-states and CP/M BIOS/disk hardware are not included in the native monitor board. No verified full opcode conformance. Unsupported instructions fault rather than pretending execution.
 
 ## Reference
 

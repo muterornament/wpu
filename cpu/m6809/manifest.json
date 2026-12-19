@@ -1,0 +1,5 @@
+[
+  {"repo":"kyo-ta04/nitros9-basic09-starter-kit","ref":"bf60370cfa180636cde3ee305d089d94872de82a","path":"nitros9-runtime/6809M.bin","sha":"b7691a2b99125580af9d32f354f94b82f20e0499","out":"6809M.bin"},
+  {"repo":"kyo-ta04/nitros9-basic09-starter-kit","ref":"bf60370cfa180636cde3ee305d089d94872de82a","path":"nitros9-runtime/NOS9_mc09_basic09.dsk","sha":"9423fb6dfeccc2f6d6894b0cedb3a177161b9c17","out":"NOS9_mc09_basic09.dsk"},
+  {"repo":"kyo-ta04/nitros9-basic09-starter-kit","ref":"bf60370cfa180636cde3ee305d089d94872de82a","path":"LICENSE","sha":"3912109b5cd65a68039d473c11c9f7ac2303e06d","out":"LICENSE"}
+]
