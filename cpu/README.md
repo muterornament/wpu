@@ -1,4 +1,43 @@
-# WPU CPU Workbench
+# WPU CPU Workbench v0.2
+
+WPU is a multi-architecture browser-hosted virtual computer. All emulation runs on the browser device; the local server serves static files only.
+
+## Processor workbenches
+
+| Folder | Engine | Guest support |
+|---|---|---|
+| [src/](src/) | WPU native JavaScript RV32IM | Built-in Monitor OS and compatible bare-metal RV32 ELF |
+| [riscv/](riscv/) | riscv-rust full-system WASM | **Bundled xv6** (tested to actual shell and user program); compatible RISC-V Linux firmware/disk upload |
+| [x86/](x86/) | WPU native JavaScript 8086 subset | Built-in boot-sector monitor, compatible boot sectors, tiny COM executables |
+| [intel/](intel/) | Generic IA-32 v86 WASM profile | Compatible 32-bit x86 PC OS images after PC setup |
+| [amd/](amd/) | Same IA-32 v86 WASM engine | Compatible 32-bit x86 PC OS images after PC setup |
+| [arm/](arm/) | arm-js ARMv7-A JavaScript | Upstream Linux 3.10.29 (tested to shell and command with locally installed assets) |
+| [nvidia/](nvidia/) | ARMv7 compatibility profile | Generic ARMv7 guest only; not NVIDIA silicon, ARM64 or CUDA/GPU |
+
+### Quick start
+
+```sh
+git clone https://github.com/muterornament/wpu.git
+cd wpu/cpu
+npm start
+```
+
+Open http://127.0.0.1:8080. The original native RISC-V monitor, native x86 monitor, and real bundled xv6 require no external assets. Open **RISC-V OS → Boot bundled xv6** to boot the real teaching operating system and execute programs.
+
+Optional system engines (one-time Internet setup, local execution afterwards):
+
+```sh
+npm run setup:pc
+npm run setup:arm
+```
+
+The Intel/AMD PC profiles share a generic x86-32 engine rather than simulating different vendor microarchitectures. The ARM backend models an ARMv7 VExpress machine and is not a specific NVIDIA or Raspberry Pi board.
+
+Tests: `npm test` covers the native RV32 core, x86 subset, real xv6 shell boot, guest executable loading, worker and server. After downloading ARM assets, `npm run test:arm` runs an independent ARM Linux shell smoke test. The optional v86 integration still requires a browser and disk image to verify OS compatibility. No x86-64, ARM64, NVIDIA GPU or CUDA emulator is implemented.
+
+---
+
+## Original native RISC-V workbench
 
 A browser-hosted virtual computer with a **native, pure JavaScript RV32IM CPU**. WPU executes genuine RISC-V machine instructions and loads standard ELF32 binaries. No WebAssembly or external emulator is used by the native processor.
 

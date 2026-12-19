@@ -2,3 +2,4 @@ guest/build/
 pc-assets/*
 !pc-assets/README.md
 node_modules/
+arm/assets/

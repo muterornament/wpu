@@ -1,12 +1,17 @@
 {
   "name": "wpu-cpu",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "private": true,
   "scripts": {
     "start": "node tools/server.mjs",
     "test": "node --test tests/*.test.mjs",
-    "build:guest": "node tools/build-guests.mjs"
+    "build:guest": "node tools/build-guests.mjs",
+    "setup:arm": "node tools/setup-engines.mjs arm",
+    "setup:pc": "npm install --no-save --ignore-scripts --package-lock=false v86@0.5.494 && node tools/setup-engines.mjs pc",
+    "test:arm": "node tools/test-arm.cjs"
   },
-  "engines": {"node": ">=18"}
+  "engines": {
+    "node": ">=18"
+  }
 }

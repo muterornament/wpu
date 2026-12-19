@@ -55,6 +55,8 @@ test('localhost HTTP server serves static assets and blocks missing paths',{time
     const page=await fetch(base);assert.equal(page.status,200);assert.match(await page.text(),/WPU CPU/);
     const worker=await fetch(base+'/src/worker.js',{method:'HEAD'});assert.match(worker.headers.get('content-type'),/javascript/);
     assert.equal((await fetch(base+'/not-found')).status,404);
+    for(const page of ['/riscv/','/x86/','/arm/','/intel/','/amd/','/nvidia/'])assert.equal((await fetch(base+page)).status,200);
+    const wasm=await fetch(base+'/riscv/vendor/riscv_emu_rust_wasm_bg.wasm',{method:'HEAD'});assert.match(wasm.headers.get('content-type'),/application\/wasm/);
     assert.equal((await fetch(base+'/%2e%2e%2fREADME.md')).status,404);
   }finally{child.kill();}
 });

@@ -1,3 +1,5 @@
+import intelProfile from "../intel/profile.js";
+import amdProfile from "../amd/profile.js";
 const $=id=>document.getElementById(id);
 const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
 const cmd=(type,props={})=>worker.postMessage({type,...props});
@@ -115,3 +117,15 @@ function selectPC(isPC){
   if(isPC)cmd('pause');else if(emulator&&pcReady)$('pcPause').click();
 }
 $('pcTab').onclick=()=>selectPC(true);$('rvTab').onclick=()=>selectPC(false);
+
+const profiles={intel:intelProfile,amd:amdProfile};
+function profileChanged(){
+  const p=profiles[$('pcProfile').value]||intelProfile;
+  $('pcTitle').textContent=p.title;
+  $('pcRam').value=String(p.ramMiB);
+}
+$('pcProfile').onchange=profileChanged;
+const selectedProfile=new URLSearchParams(location.search).get('profile');
+if(Object.hasOwn(profiles,selectedProfile)){
+  $('pcProfile').value=selectedProfile;profileChanged();selectPC(true);
+}else profileChanged();

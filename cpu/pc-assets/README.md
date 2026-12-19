@@ -2,6 +2,10 @@
 
 The native JavaScript RISC-V engine does not need any external dependencies. For running compatible existing x86 operating systems, the separate PC tab embeds the open-source [v86](https://github.com/copy/v86) browser PC emulator. It translates x86 machine code to WebAssembly; it is **not** the native WPU JavaScript processor.
 
+**Automatic installation (recommended):** run `npm run setup:pc` in the CPU directory. It installs the pinned official npm package and downloads the SeaBIOS/VGA BIOS files from the upstream revision. Then run `npm start`.
+
+Manual installation:
+
 1. Obtain a matching browser release of v86 from https://github.com/copy/v86/releases (or build the upstream source with `make all`).
 2. Copy the browser bundle `libv86.js` and `v86.wasm` into this directory. If using a source build, these are under `build/`.
 3. Copy `seabios.bin` and `vgabios.bin` from the matching upstream `bios/` directory.

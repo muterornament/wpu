@@ -1,0 +1,1 @@
+export default Object.freeze({id:'amd',title:'AMD-compatible x86 PC',architecture:'IA-32',engine:'v86',ramMiB:128,route:'../index.html?profile=amd',limitations:'Generic 32-bit x86 machine; not exact Ryzen/EPYC or AMD64 long mode.'});
